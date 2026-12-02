@@ -626,7 +626,7 @@ footer a{color:var(--accent-soft)}
 <script src="cal.js"></script>
 <script>
 // bump on every deploy; the check below auto-reloads visitors on stale copies
-const BUILD = "2026-12-01T13:58Z";
+const BUILD = "2026-12-02T11:33Z";
 // (after the page has loaded, so it never competes with the city data for bandwidth)
 if(location.protocol !== "file:") addEventListener("load", () => setTimeout(() => {
   fetch(location.pathname, {cache:"no-store"}).then(r=>r.text()).then(html=>{
@@ -740,7 +740,7 @@ const CITY_TABS = [T_SPOTS, T_EVENTS, T_MEET, T_NIGHT, T_EATS, T_CHINESE, T_FISH
 const NY_NOTE    = "NY freshwater fishing needs a license; saltwater needs only the free angler registry.";
 const NY_SOURCES = "Data gathered Aug 2026 (events refreshed Dec 2026) from official venue sites, Google Places, Time Out NY, The Infatuation &amp; event calendars.";
 const CT_NOTE = "CT fishing needs a license for both fresh and salt water (one combined option).";
-const MID_SOURCES = "Data gathered Aug 2026 (events added Nov 2026) from official venue sites, Google Places, local press &amp; event calendars.";
+const MID_SOURCES = "Data gathered Aug 2026 (events added Dec 2026) from official venue sites, Google Places, local press &amp; event calendars.";
 
 const CONFIG = {
   brand: "Things To Do",
