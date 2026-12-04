@@ -626,7 +626,7 @@ footer a{color:var(--accent-soft)}
 <script src="cal.js"></script>
 <script>
 // bump on every deploy; the check below auto-reloads visitors on stale copies
-const BUILD = "2026-12-03T12:00Z";
+const BUILD = "2026-12-04T11:46Z";
 // (after the page has loaded, so it never competes with the city data for bandwidth)
 if(location.protocol !== "file:") addEventListener("load", () => setTimeout(() => {
   fetch(location.pathname, {cache:"no-store"}).then(r=>r.text()).then(html=>{
@@ -797,7 +797,7 @@ const CONFIG = {
       trip:"\u22484 hr drive from home base",
       blurb:"Cornell &amp; Ithaca, measured from central campus: gorges &amp; waterfalls / campus coffee / Collegetown nights / Lynah &amp; the Commons / Sichuan \u4e2d\u534e / Cayuga fishing / Shindagin MTB / essentials",
       note:"NY freshwater fishing needs a license; the state-park gorge trails close Nov\u2013Mar.",
-      sources:"Data gathered Aug 2026 (events refreshed Nov 2026) from Cornell and NY State Parks sites, the Hangar Theatre &amp; State Theatre calendars, Cornell Athletics, Downtown Ithaca Alliance, Visit Ithaca, NYSDEC &amp; Google Places; venue coordinates verified against OpenStreetMap.",
+      sources:"Data gathered Aug 2026 (events refreshed Dec 2026) from Cornell and NY State Parks sites, the Hangar Theatre &amp; State Theatre calendars, Cornell Athletics, Downtown Ithaca Alliance, Visit Ithaca, NYSDEC &amp; Google Places; venue coordinates verified against OpenStreetMap.",
       tabs:CAMPUS_TABS },
     { id:"verona", chip:"VERONA",
       place:"Verona, NY", placeShort:"Verona", originLabel:"Verona",
