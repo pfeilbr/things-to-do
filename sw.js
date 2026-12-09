@@ -1,6 +1,6 @@
 // Network-first service worker: always try the network so new deploys land
 // immediately; fall back to cache only when offline.
-const CACHE = "wg-guide-v34";
+const CACHE = "wg-guide-v35";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -22,6 +22,7 @@ const PRECACHE = [
   "./data-richmond.json",
   "./data-stamford.json",
   "./data-greenwich.json",
+  "./data-newhaven.json",
   "./guide-stamford.json",
   "./transit-stamford.json",
   "./data-boston.json",

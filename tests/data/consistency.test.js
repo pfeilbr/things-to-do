@@ -74,6 +74,11 @@ const INTENTIONAL_CROSS_TAB = new Set([
   'data-stamford.json|Sherwood Island State Park|spots,fishing',
   'data-stamford.json|The Capitol Theatre|spots,nightlife',
   'data-greenwich.json|The Capitol Theatre|spots,nightlife',
+  // New Haven: the shore park that is also striper water, the ridge that is also the MTB
+  // system, and the theatre that is both a landmark and a concert room
+  'data-newhaven.json|Lighthouse Point Park|spots,fishing',
+  'data-newhaven.json|West Rock Ridge State Park|spots,biking',
+  'data-newhaven.json|College Street Music Hall|spots,nightlife',
   // Remote work: a library or public space that is both the outing and a free place to
   // work — listed again in `remote` with the Wi-Fi/hours/booking detail that tab is for
   'data-brooklyn.json|Brooklyn Public Library Central|museums,remote',

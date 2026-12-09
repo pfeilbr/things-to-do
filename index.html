@@ -626,7 +626,7 @@ footer a{color:var(--accent-soft)}
 <script src="cal.js"></script>
 <script>
 // bump on every deploy; the check below auto-reloads visitors on stale copies
-const BUILD = "2026-12-09T07:46Z";
+const BUILD = "2026-12-09T10:24Z";
 // (after the page has loaded, so it never competes with the city data for bandwidth)
 if(location.protocol !== "file:") addEventListener("load", () => setTimeout(() => {
   fetch(location.pathname, {cache:"no-store"}).then(r=>r.text()).then(html=>{
@@ -641,11 +641,8 @@ if(location.protocol !== "file:") addEventListener("load", () => setTimeout(() =
 }, 1500));
 
 // ---- CONFIG ---------------------------------------------------------------------------
-// Everything location- and branding-specific lives here. The guide is MULTI-CITY: each
-// entry in CONFIG.cities names a place, its dataset file, and its tab layout. To add a
-// city: build its data file, append an entry here, and add the file to sw.js PRECACHE.
-// NOTE: `place` is a NAME, never coordinates — it is geocoded at runtime, so no origin
-// coordinate is ever committed to this repo.
+// Location and branding live here; CONFIG.cities is the city registry (see CLAUDE.md).
+// `place` is a NAME, geocoded at runtime: no origin coordinate is ever committed.
 // shared column layouts
 const C_STD = [
   {k:"n",label:"Name",type:"str"},
@@ -723,19 +720,21 @@ const T_ICE     = {key:"iceskating",label:"Ice skating",  sort:["d",1],    cols:
 const T_PICKLE  = {key:"pickleball",label:"Pickleball",   sort:["d",1],    cols:C_STD};
 // Coffee, on every city: laptop-friendly cafés (scripts/research/coffee.md); Ithaca's is its campus-café guide.
 const T_COFFEE  = {key:"coffee",    label:"Coffee",       sort:["pop",-1], cols:C_STD};
+// Colleges nearby, in every layout (scripts/research/colleges.md); shown once a city has rows.
+const T_COLLEGE = {key:"colleges",  label:"Colleges",     sort:["d",1],    cols:C_STD, opt:1};
 // Home-city layout (NYC area, Boston, Greenwich): interest tabs plus the five everyday ones, fun
 // before errands. Dated Events sit second: they rot, so they should be seen first.
 const NYC_TABS = [T_SPOTS, T_EVENTS, T_MEET, T_EATS, T_MUSEUM, T_SIGHTS, T_WALKS, T_SHOPS, T_DAILY, T_COFFEE, T_WORK,
-                  T_NIGHT, T_CHINESE, T_FISH, T_BIKE, T_PICKLE, T_SKATE, T_ICE, T_SOCIAL];
+                  T_NIGHT, T_CHINESE, T_FISH, T_BIKE, T_PICKLE, T_SKATE, T_ICE, T_COLLEGE, T_SOCIAL];
 
 // A campus guide: you live on the hill for a term, so the everyday tabs earn their place,
 // and Coffee sits third because that is genuinely how the days go.
 const CAMPUS_TABS = [T_SPOTS, T_EVENTS, T_MEET, T_COFFEE, T_EATS, T_NIGHT, T_SIGHTS, T_WALKS,
-                     T_MUSEUM, T_SHOPS, T_DAILY, T_WORK, T_CHINESE, T_FISH, T_BIKE, T_PICKLE, T_SKATE, T_ICE, T_SOCIAL];
+                     T_MUSEUM, T_SHOPS, T_DAILY, T_WORK, T_CHINESE, T_FISH, T_BIKE, T_PICKLE, T_SKATE, T_ICE, T_COLLEGE, T_SOCIAL];
 
 // The visitor-guide layout: the interest tabs plus dated Events, which sit second because
 // they rot and a trip is usually planned around a show, a game or a holiday run.
-const CITY_TABS = [T_SPOTS, T_EVENTS, T_MEET, T_NIGHT, T_EATS, T_CHINESE, T_FISH, T_BIKE, T_PICKLE, T_SKATE, T_ICE, T_COFFEE, T_WORK, T_SOCIAL];
+const CITY_TABS = [T_SPOTS, T_EVENTS, T_MEET, T_NIGHT, T_EATS, T_CHINESE, T_FISH, T_BIKE, T_PICKLE, T_SKATE, T_ICE, T_COFFEE, T_WORK, T_COLLEGE, T_SOCIAL];
 
 const NY_NOTE    = "NY freshwater fishing needs a license; saltwater needs only the free angler registry.";
 const NY_SOURCES = "Data gathered Aug 2026 (events refreshed Dec 2026) from official venue sites, Google Places, Time Out NY, The Infatuation &amp; event calendars.";
@@ -754,7 +753,7 @@ const CONFIG = {
       tabs:[
         {key:"attractions", label:"Attractions", sort:["d",1], cols:C_STD},
         {key:"events",      label:"Events",      sort:["d",1], cols:C_WHEN}, T_MEET,
-        T_NIGHT, T_EATS, T_BIKE, T_PICKLE, T_SKATE, T_ICE, T_SOCIAL, T_FISH, T_CHINESE, T_COFFEE, T_WORK
+        T_NIGHT, T_EATS, T_BIKE, T_PICKLE, T_SKATE, T_ICE, T_SOCIAL, T_FISH, T_CHINESE, T_COFFEE, T_WORK, T_COLLEGE
       ]},
     { id:"foresthills", chip:"FOREST HILLS",
       place:"Austin Street, Forest Hills, Queens, NY", placeShort:"Forest Hills", originLabel:"Austin St, Forest Hills",
@@ -762,7 +761,7 @@ const CONFIG = {
       trip:"≈1¾ hr drive from home base",
       blurb:"Forest Hills at walking distance: Austin St &amp; the Gardens / everywhere to eat / shops / gas, hardware &amp; the rest of the errands / walks / sights / socials",
       note:NY_NOTE, sources:NY_SOURCES,
-      tabs:[T_SPOTS, T_EVENTS, T_MEET, T_EATS, T_SHOPS, T_DAILY, T_WALKS, T_SIGHTS, T_MUSEUM, T_COFFEE, T_WORK, T_NIGHT, T_CHINESE, T_PICKLE, T_SKATE, T_ICE, T_SOCIAL] },
+      tabs:[T_SPOTS, T_EVENTS, T_MEET, T_EATS, T_SHOPS, T_DAILY, T_WALKS, T_SIGHTS, T_MUSEUM, T_COFFEE, T_WORK, T_NIGHT, T_CHINESE, T_PICKLE, T_SKATE, T_ICE, T_COLLEGE, T_SOCIAL] },
     { id:"nyc", chip:"NYC",
       place:"Union Square, Manhattan, NY", placeShort:"New York City", originLabel:"Union Square, Manhattan",
       ns:"nyc", data:"data-nyc.json",
@@ -862,13 +861,19 @@ const CONFIG = {
       blurb:"Stamford &amp; the Gold Coast: Harbor Point &amp; Sound-shore dates / Palace Theatre &amp; holiday-parade events / Bedford St &amp; Port Chester nights / omakase / Westchester \u4e2d\u534e / Long Island Sound stripers / Mianus River MTB / socials",
       note:CT_NOTE,
       sources:"Data gathered Nov 2026 from official venue sites, the Palace Theatre &amp; Stamford Downtown calendars, CT DEEP, ski-area sites, skater guides &amp; roller/ice rink sites, coworking operators &amp; library sites, laptop-café guides, local press &amp; Google Places; venue coordinates via OpenStreetMap.",
-      tabs:[T_SPOTS, T_EVENTS, T_MEET, T_NIGHT, T_EATS, T_CHINESE, T_FISH, T_BIKE, T_PICKLE, T_SKATE, T_ICE, T_SKI, T_COFFEE, T_WORK, T_SOCIAL] },
+      tabs:[T_SPOTS, T_EVENTS, T_MEET, T_NIGHT, T_EATS, T_CHINESE, T_FISH, T_BIKE, T_PICKLE, T_SKATE, T_ICE, T_SKI, T_COFFEE, T_WORK, T_COLLEGE, T_SOCIAL] },
     { id:"greenwich", chip:"GREENWICH",
       place:"Greenwich Avenue, Greenwich, CT", placeShort:"Greenwich", originLabel:"Greenwich Ave",
       ns:"grw", data:"data-greenwich.json", trip:"\u22482 hr drive from home base",
       blurb:"Greenwich &amp; the Gold Coast: Greenwich Point &amp; Bruce Museum / Greenwich Ave shops &amp; omakase / Port Chester nights / Westchester \u4e2d\u534e / Sound stripers / Mianus MTB / skiing / essentials",
       note:CT_NOTE, sources:"Data gathered Nov 2026 from official venue sites, the Town of Greenwich, CT DEEP, local press &amp; Google Places; coordinates via OpenStreetMap.",
       tabs:[...NYC_TABS.slice(0,-1), T_SKI, T_SOCIAL] },
+    { id:"newhaven", chip:"NEW HAVEN",
+      place:"New Haven Green, New Haven, CT", placeShort:"New Haven", originLabel:"the New Haven Green",
+      ns:"nhv", data:"data-newhaven.json", trip:"\u22483 hr drive from home base",
+      blurb:"New Haven &amp; the shoreline: Yale museums &amp; East Rock dates / colleges nearby / Toad's &amp; Crown St nights / apizza &amp; omakase / Sichuan \u4e2d\u534e / Sound stripers / West Rock MTB / socials",
+      note:CT_NOTE, sources:"Data gathered Dec 2026 from official venue and college sites, CT DEEP, local press &amp; Google Places; coordinates via OpenStreetMap.",
+      tabs:CITY_TABS },
     { id:"vb", chip:"VA BEACH",
       place:"Virginia Beach Oceanfront, VA", placeShort:"Virginia Beach", originLabel:"the VB Oceanfront",
       ns:"vb", data:"data-vb.json",
@@ -965,7 +970,7 @@ const REGIONS = [
   ["HOME",        ["philly"]],
   ["NYC",         ["foresthills","nyc","brooklyn","queens","flushing"]],
   ["UPSTATE NY",  ["ithaca","verona"]],
-  ["EAST",        ["ac","baltimore","dc","richmond","vb","stamford","greenwich","boston","pittsburgh"]],
+  ["EAST",        ["ac","baltimore","dc","richmond","vb","stamford","greenwich","newhaven","boston","pittsburgh"]],
   ["GREAT LAKES", ["buffalo","cleveland","chicago","toronto"]],
   ["SOUTH",       ["raleigh","nashville"]],
   ["WEST",        ["la","sf","seattle","sandiego"]]
@@ -994,10 +999,8 @@ let state = { tab:null, q:"", cat:"", maxT:"", maxD:"", sortKey:"d", sortDir:1, 
 let favs = new Set();   // per-city; loaded in activateCity()
 let userLoc = null;
 
-// The guide is origin-agnostic: every row carries `ll` (public place coordinates) and the
-// baked d/t are just the precomputed values for the active city's `place`. Point it
-// anywhere by name. No place's own coordinates are in this file — they're resolved by
-// name on demand, so the repo never ships an origin coordinate.
+// Origin-agnostic: rows carry `ll` and baked d/t are for the city's `place` NAME;
+// a custom origin is resolved by name on demand, never committed.
 let origin = null;   // {name, label, ll:[lat,lng]} once a custom origin is chosen (kept per city)
 
 // distance from an arbitrary point (used for "near me" / custom origin; nothing leaves the browser)
@@ -1105,12 +1108,8 @@ function rows(){
 }
 
 // ---- "today" awareness ----------------------------------------------------------------
-// Parses the human-readable `w` strings just well enough to answer one question: does this
-// event happen today? Handles "Sat 7/25 · 12–4p", "Sat–Sun 8/1–2", "Wed–Sun 7/29–8/2",
-// "Fri 7/31 – Sun 8/9", "Fri & Sun 8/21 & 8/23", "Mon–Sun 8/10–16", "Daily thru 9/7",
-// "Sat & Sun thru 10/31", "Weekend evenings thru Sept", "Saturdays · 9:30a–1p (Apr–Nov)",
-// "Fridays (weekly)", "Fri & Sat evenings (summer)". Time-of-day tokens never contain "/",
-// so date tokens are unambiguous. Unparseable strings just return false (never "today").
+// Parses `w` strings just enough to answer "does this happen today?" (shapes pinned in
+// tests/unit/core.test.js). Unparseable strings return false, never "today".
 const MONNUM = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
 const DOWNUM = {sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6};
 const DAYRE  = "(sun|mon|tue|wed|thu|fri|sat)";
@@ -1334,12 +1333,8 @@ $("itemview").addEventListener("click",e=>{
 });
 
 // ---- first-visit guide ("✦ Start here") -------------------------------------------------
-// A city whose CONFIG entry names a `guide` file gets an editorial landing page ahead of
-// the lists: an interest picker the first time you open the city, then the next few weeks'
-// events, a day/weekend plan and hand-picked rows per interest. Every pick is a "tab|name"
-// ref to a row in the city's dataset — the guide file holds only refs and the one-line
-// "why" — so distances, ratings, favorites and the item view all stay live. Interests are
-// about the person, not the city, so they're stored once (guide-interests), not per ns.
+// ✦ Start here: a city with a `guide` file gets an interest picker, the next few weeks'
+// events, a plan and picks. Picks are "tab|name" refs to dataset rows; interests are global.
 const INTERESTS = [
   {id:"dates",   icon:"💞", label:"Date spots",          tab:"spots"},
   {id:"events",  icon:"🎭", label:"Shows & events",      tab:"events"},
@@ -1564,10 +1559,7 @@ $("guideview").addEventListener("keydown",e=>{
   if(card && e.target===card){ e.preventDefault(); card.click(); }
 });
 
-// The category filter is a chip bar rather than a <select>: with the everyday-life tabs
-// a tab can carry 15+ categories, and chips show how many rows each one holds before you
-// commit to it. Counts are computed against the tab, not the current filter, so the
-// numbers don't shuffle as you click.
+// Category chips with per-tab counts (computed against the tab, not the filter).
 function catCounts(){
   const src = state.tonight || state.allCities ? rowsUnfiltered() : (DATA[state.tab]||[]);
   const m = new Map();
