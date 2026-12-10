@@ -507,7 +507,7 @@ def safe(t):
 
 
 # the neighbourhood guides share events with the Queens guide; their summaries are written from the neighbourhood
-NEAR = {'flushing': 'Close to Flushing', 'foresthills': 'Close to Forest Hills',
+NEAR = {'flushing': 'Close to Flushing', 'foresthills': 'Close to Forest Hills', 'hellskitchen': "Close to Hell's Kitchen",
         'greenwich': 'Close to Greenwich'}   # its events are Stamford's too
 WEIGHT = {'Tech meetup': 3, 'Singles mixer': 2, 'Hiking club': 2, 'Pickleball': 2, 'Tennis': 2, 'Mountain biking': 2}
 
@@ -536,6 +536,11 @@ def meetup_homes(cid, ll, v, CENTERS):
         boro = home_city(cid, ll, CENTERS)
         boro = 'queens' if boro in ('foresthills', 'flushing') else boro
     homes = [boro]
+    # Hell's Kitchen is a Manhattan neighbourhood guide fed by the nyc pull, like Forest Hills is by Queens
+    if boro == 'nyc' and 'hellskitchen' in CENTERS:
+        C = CENTERS['hellskitchen']
+        if hav(ll, (C['lat'], C['lon'])) <= 1.5:
+            homes.append('hellskitchen')
     if boro == 'queens':
         for c in ('foresthills', 'flushing'):
             C = CENTERS[c]

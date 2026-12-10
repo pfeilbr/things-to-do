@@ -86,6 +86,7 @@ const INTENTIONAL_CROSS_TAB = new Set([
   'data-foresthills.json|Queens Library Forest Hills|essentials,remote',
   'data-nyc.json|Bryant Park|spots,remote',
   'data-queens.json|Queens Public Library Central|museums,remote',
+  'data-hellskitchen.json|New York Public Library for the Performing Arts|museums,remote',
 ]);
 
 test('no unvetted duplicate rows across tabs of one city', () => {

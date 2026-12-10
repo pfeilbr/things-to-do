@@ -24,6 +24,7 @@ const NYC_EXTRA = [...DAILY_TABS, 'events'];
 const LAYOUTS = {
   'data.json': PHILLY_TABS,
   'data-nyc.json': [...CITY_TABS, ...NYC_EXTRA],
+  'data-hellskitchen.json': [...CITY_TABS, ...NYC_EXTRA],   // a Manhattan neighborhood guide, every tab
   'data-brooklyn.json': [...CITY_TABS, ...NYC_EXTRA],
   'data-queens.json': [...CITY_TABS, ...NYC_EXTRA],
   'data-flushing.json': [...CITY_TABS, ...NYC_EXTRA],

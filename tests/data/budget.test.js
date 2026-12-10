@@ -50,7 +50,9 @@ test('data.json <= 400 KB', () => {
   assert.ok(b <= 400 * KB, `data.json is ${kb(b)} KB, over the 400.0 KB budget`);
 });
 
-test('total repo-root JSON payload <= 2.5 MB', () => {
+// The aggregate grows with the city count (the service worker precaches every file). Raised from
+// 2.5 to 3.0 MB in Dec 2026 for New Haven, Hell's Kitchen and the Colleges tab on every city.
+test('total repo-root JSON payload <= 3.0 MB', () => {
   const total = jsonFiles.reduce((sum, f) => sum + size(f), 0);
   const biggest = jsonFiles
     .map(f => [f, size(f)])
@@ -58,8 +60,8 @@ test('total repo-root JSON payload <= 2.5 MB', () => {
     .slice(0, 3)
     .map(([f, b]) => `${f} ${kb(b)} KB`)
     .join(', ');
-  assert.ok(total <= 2.5 * MB,
-    `repo-root JSON totals ${mb(total)} MB across ${jsonFiles.length} files, over the 2.50 MB budget (largest: ${biggest})`);
+  assert.ok(total <= 3.0 * MB,
+    `repo-root JSON totals ${mb(total)} MB across ${jsonFiles.length} files, over the 3.00 MB budget (largest: ${biggest})`);
 });
 
 test('sw.js PRECACHE lists <= 40 entries', () => {

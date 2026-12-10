@@ -626,7 +626,7 @@ footer a{color:var(--accent-soft)}
 <script src="cal.js"></script>
 <script>
 // bump on every deploy; the check below auto-reloads visitors on stale copies
-const BUILD = "2026-12-10T07:52Z";
+const BUILD = "2026-12-10T08:07Z";
 // (after the page has loaded, so it never competes with the city data for bandwidth)
 if(location.protocol !== "file:") addEventListener("load", () => setTimeout(() => {
   fetch(location.pathname, {cache:"no-store"}).then(r=>r.text()).then(html=>{
@@ -676,8 +676,7 @@ const T_CHINESE = {key:"chinese",   label:"Chinese \u4e2d\u534e", sort:["d",1], 
 const T_FISH    = {key:"fishing",   label:"Fishing",      sort:["pop",-1], cols:C_FISH};
 const T_BIKE    = {key:"biking",    label:"MTB",          sort:["d",1],    cols:C_STD};
 const T_SOCIAL  = {key:"social",    label:"Social",       sort:["d",1],    cols:C_WHEN};
-// Remote work: coworking, libraries and laptop cafés. `p` is the cost line ("Free", "$25 day pass · …"),
-// `b` how crowded it gets ("Packed weekend brunch; quiet weekday afternoons"), `r`/`rc` the Google rating.
+// Remote work: `p` = cost line, `b` = how crowded it gets, `r`/`rc` = Google rating.
 const C_WORK = [
   {k:"n",label:"Workspace",type:"str"},
   {k:"c",label:"Type",type:"str"},
@@ -690,8 +689,7 @@ const C_WORK = [
 ];
 const T_WORK    = {key:"remote",    label:"Remote work",  sort:["d",1],    cols:C_WORK};
 const C_CITY = {k:"city",label:"City",type:"str",nosort:true};   // prepended in all-cities search
-// The everyday-life tabs. Only the guides for places the owner actually lives in and
-// around carry these — a visitor guide to Cleveland has no business listing a laundromat.
+// Everyday-life tabs: only the guides for places the owner lives in and around.
 const T_MUSEUM  = {key:"museums",   label:"Museums",      sort:["d",1],    cols:C_STD};
 const T_SIGHTS  = {key:"sights",    label:"Sights",       sort:["d",1],    cols:C_STD};
 const T_WALKS   = {key:"walks",     label:"Walks",        sort:["d",1],    cols:C_STD};
@@ -767,6 +765,12 @@ const CONFIG = {
       ns:"nyc", data:"data-nyc.json",
       trip:"≈1¾ hr drive from home base",
       blurb:"Manhattan: museums &amp; sights / date-worthy spots / everywhere to eat / walks / shops / hip-hop nights / Chinatown \u4e2d\u534e / essentials",
+      note:NY_NOTE, sources:NY_SOURCES,
+      tabs:NYC_TABS },
+    { id:"hellskitchen", chip:"HELL'S KITCHEN",
+      place:"Hell's Kitchen, Manhattan, NY", placeShort:"Hell's Kitchen", originLabel:"Hell's Kitchen",
+      ns:"hk", data:"data-hellskitchen.json", trip:"\u22481\u00be hr drive from home base",
+      blurb:"Hell's Kitchen at walking distance: Ninth Ave &amp; Restaurant Row / Broadway &amp; Hudson Yards / the Ninth Ave bar strip / Hudson River Park / omakase / Midtown \u4e2d\u534e / shops &amp; essentials",
       note:NY_NOTE, sources:NY_SOURCES,
       tabs:NYC_TABS },
     { id:"brooklyn", chip:"BROOKLYN",
@@ -968,7 +972,7 @@ const CONFIG = {
 // city regions for the two-level picker; every CONFIG.cities entry gets a .region
 const REGIONS = [
   ["HOME",        ["philly"]],
-  ["NYC",         ["foresthills","nyc","brooklyn","queens","flushing"]],
+  ["NYC",         ["foresthills","nyc","hellskitchen","brooklyn","queens","flushing"]],
   ["UPSTATE NY",  ["ithaca","verona"]],
   ["EAST",        ["ac","baltimore","dc","richmond","vb","stamford","greenwich","newhaven","boston","pittsburgh"]],
   ["GREAT LAKES", ["buffalo","cleveland","chicago","toronto"]],
@@ -1382,9 +1386,7 @@ function gCard(ref, why, top){
   </article>`;
 }
 
-// first and last explicit dates in a `w` string; null for recurring strings ("Saturdays · …").
-// The last date gets the year nearest today; each earlier one is the latest date not after
-// the one that follows it, so "11/21 – 1/4" and a Jul→Mar exhibition span New Year correctly.
+// first/last explicit dates in `w` (null if recurring); spans may cross New Year.
 function wSpan(w, now){
   const ds = [];
   w.replace(/(\d{1,2})\/(\d{1,2})(?:\s*[–-]\s*(\d{1,2})(?![\d\/]))?/g, (_,m,d,e) => {
@@ -1421,9 +1423,7 @@ function gEvent({r, sp, now}){
     <div><span class="cat">${r.c}</span><h4>${r.n}</h4><p class="gwhy"><span class="when">${r.w}</span></p></div></article>`;
 }
 
-// a plan slot lists options in order of preference, each tagged with the interest it serves
-// (and optionally the months it's in season); the first one that fits you and the calendar
-// wins, so the same weekend reshapes itself around your picks and the time of year
+// a plan slot's options in preference order: the first that fits your interests and the month wins
 function slotPick(slot){
   const mo = new Date().getMonth()+1;
   return slot.options.find(o => (!o.i || interests.has(o.i)) && (!o.months || o.months.includes(mo)) && guideRow(o.ref)) || null;
@@ -1713,8 +1713,7 @@ function exitAllCities(){
 }
 
 // ---- favorites in OTHER cities: one shortlist across every guide ---------------------
-// Favorites live per city under `<ns>-favs` as ["<tab>|<row name>", …], so the names are
-// readable without loading those datasets — the list works even offline.
+// per-city `<ns>-favs` hold "<tab>|<row name>": readable without loading those datasets.
 function otherCityFavs(){
   const out = [];
   for(const c of CONFIG.cities){
@@ -1868,8 +1867,7 @@ $("favToggle").addEventListener("click",()=>{
 });
 
 // ---- origin picker: measure every distance from any place you name -------------------
-// Geocoding is done on demand via OpenStreetMap's Nominatim; only the place name you type
-// is sent, and the resolved point is kept in localStorage on this device.
+// Nominatim geocodes only the typed name; the point stays in localStorage.
 function syncOrigin(){
   const label = originLabel();
   $("originBtn").textContent = label;
